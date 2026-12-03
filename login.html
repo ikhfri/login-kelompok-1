@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Kelompok PKT Wifi</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- MIKROTIK CHAP AUTHENTICATION -->
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post">
+        <input type="hidden" name="username">
+        <input type="hidden" name="password">
+        <input type="hidden" name="dst" value="$(link-orig)">
+        <input type="hidden" name="popup" value="true">
+    </form>
+
+    <script src="md5.js"></script>
+
+    <script>
+        function doLogin() {
+            document.sendin.username.value =
+                document.login.username.value;
+
+            document.sendin.password.value = hexMD5(
+                '$(chap-id)' +
+                document.login.password.value +
+                '$(chap-challenge)'
+            );
+
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+    $(endif)
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="nav-brand">
+                <img src="img/logo.png" alt="PKT Wifi">
+                <span>Kelompok <strong>PKT Wifi</strong></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#login">Login</a>
+                <a href="#pricing">Harga Paket</a>
+            </div>
+
+            <a href="#login" class="nav-button">
+                Masuk Sekarang
+            </a>
+
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="online-dot"></span>
+                        INTERNET HOTSPOT AREA
+                    </div>
+
+                    <h1>
+                        Internet cepat,
+                        <span>koneksi tanpa batas.</span>
+                    </h1>
+
+                    <p>
+                        Nikmati akses internet yang praktis dan terjangkau
+                        bersama Kelompok PKT Wifi. Pilih paket internet
+                        sesuai kebutuhan dan mulai terhubung.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#login" class="btn-primary">
+                            Mulai Terhubung
+                            <span>→</span>
+                        </a>
+
+                        <a href="#pricing" class="btn-secondary">
+                            Lihat Harga
+                        </a>
+                    </div>
+
+                    <div class="hero-caption">
+                        <span class="caption-line"></span>
+                        Internet praktis untuk kebutuhan sehari-hari.
+                    </div>
+
+                </div>
+
+                <!-- HERO VISUAL -->
+                <div class="hero-visual">
+
+                    <div class="visual-circle circle-one"></div>
+                    <div class="visual-circle circle-two"></div>
+
+                    <div class="visual-card">
+
+                        <div class="wifi-icon">
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round">
+
+                                <path d="M2 8.8a15 15 0 0 1 20 0"/>
+                                <path d="M5 12a10 10 0 0 1 14 0"/>
+                                <path d="M8.5 15.5a5 5 0 0 1 7 0"/>
+                                <circle cx="12" cy="19" r="1"
+                                    fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <span class="visual-label">
+                            KONEKSI INTERNET
+                        </span>
+
+                        <h3>Stay Connected.</h3>
+
+                        <p>
+                            Terhubung dengan mudah bersama
+                            Kelompok PKT Wifi.
+                        </p>
+
+                        <div class="visual-status">
+                            <span class="online-dot"></span>
+                            Hotspot tersedia
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card">
+                        <span class="floating-icon">WiFi</span>
+                        <div>
+                            <strong>Easy Connection</strong>
+                            <small>Simple and convenient</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <div class="section-container">
+
+                <div class="feature-grid">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Akses Praktis</h3>
+                            <p>Login dengan akun hotspot Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Paket Fleksibel</h3>
+                            <p>Pilih durasi sesuai kebutuhan.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Mudah Dijangkau</h3>
+                            <p>Lokasi pembelian voucher tersedia.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LOGIN SECTION -->
+        <section class="login-section" id="login">
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="section-label">HOTSPOT LOGIN</span>
+
+                    <h2>Hubungkan perangkat Anda</h2>
+
+                    <p>
+                        Masukkan username dan password akun Anda
+                        untuk mulai menggunakan internet.
+                    </p>
+                </div>
+
+                <div class="login-card">
+
+                    <div class="login-card-header">
+
+                        <div class="login-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                <path d="M12 14v3"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Login Hotspot</h3>
+                            <p>Kelompok PKT Wifi</p>
+                        </div>
+
+                    </div>
+
+                    <form
+                        name="login"
+                        action="$(link-login-only)"
+                        method="post"
+                        autocomplete="off"
+                        $(if chap-id)
+                        onSubmit="return doLogin()"
+                        $(endif)
+                    >
+
+                        <input type="hidden" name="dst" value="$(link-orig)">
+                        <input type="hidden" name="popup" value="true">
+
+                        <div class="form-group">
+                            <label for="username">Username</label>
+
+                            <input
+                                id="username"
+                                name="username"
+                                type="text"
+                                value="$(username)"
+                                placeholder="Masukkan username"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        $(if error)
+                        <div class="notice">
+                            <span>!</span>
+                            <div>$(error)</div>
+                        </div>
+                        $(endif)
+
+                        <button type="submit" class="login-button">
+                            Login Sekarang
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    $(if trial == 'yes')
+                    <div class="trial-section">
+                        <span>Belum memiliki akun?</span>
+
+                        <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+                            Coba gratis
+                        </a>
+                    </div>
+                    $(endif)
+
+                    <div class="login-security">
+                        <span>●</span>
+                        Autentikasi hotspot MikroTik
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section class="pricing-section" id="pricing">
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="section-label">DAFTAR HARGA</span>
+
+                    <h2>Paket internet pilihan</h2>
+
+                    <p>
+                        Pilih paket internet dengan durasi
+                        yang sesuai kebutuhan Anda.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+
+                    <!-- 1 JAM -->
+                    <article class="price-card">
+
+                        <div class="price-duration">01 JAM</div>
+
+                        <h3>Paket 1 Jam</h3>
+
+                        <p class="price-description">
+                            Untuk kebutuhan internet singkat.
+                        </p>
+
+                        <div class="price-value">
+                            Rp2.000
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <ul>
+                            <li><span>✓</span> Akses internet</li>
+                            <li><span>✓</span> Durasi 1 jam</li>
+                        </ul>
+
+                        <a href="#login" class="price-button">
+                            Gunakan Paket
+                        </a>
+
+                    </article>
+
+                    <!-- 3 JAM -->
+                    <article class="price-card">
+
+                        <div class="price-duration">03 JAM</div>
+
+                        <h3>Paket 3 Jam</h3>
+
+                        <p class="price-description">
+                            Cocok untuk aktivitas harian.
+                        </p>
+
+                        <div class="price-value">
+                            Rp5.000
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <ul>
+                            <li><span>✓</span> Akses internet</li>
+                            <li><span>✓</span> Durasi 3 jam</li>
+                        </ul>
+
+                        <a href="#login" class="price-button">
+                            Gunakan Paket
+                        </a>
+
+                    </article>
+
+                    <!-- 6 JAM -->
+                    <article class="price-card featured">
+
+                        <div class="popular-label">
+                            PILIHAN POPULER
+                        </div>
+
+                        <div class="price-duration">06 JAM</div>
+
+                        <h3>Paket 6 Jam</h3>
+
+                        <p class="price-description">
+                            Lebih leluasa untuk aktivitas online.
+                        </p>
+
+                        <div class="price-value">
+                            Rp8.000
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <ul>
+                            <li><span>✓</span> Akses internet</li>
+                            <li><span>✓</span> Durasi 6 jam</li>
+                        </ul>
+
+                        <a href="#login" class="price-button">
+                            Gunakan Paket
+                        </a>
+
+                    </article>
+
+                    <!-- 12 JAM -->
+                    <article class="price-card">
+
+                        <div class="price-duration">12 JAM</div>
+
+                        <h3>Paket 12 Jam</h3>
+
+                        <p class="price-description">
+                            Untuk penggunaan lebih panjang.
+                        </p>
+
+                        <div class="price-value">
+                            Rp12.000
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <ul>
+                            <li><span>✓</span> Akses internet</li>
+                            <li><span>✓</span> Durasi 12 jam</li>
+                        </ul>
+
+                        <a href="#login" class="price-button">
+                            Gunakan Paket
+                        </a>
+
+                    </article>
+
+                    <!-- 24 JAM -->
+                    <article class="price-card">
+
+                        <div class="price-duration">24 JAM</div>
+
+                        <h3>Paket 24 Jam</h3>
+
+                        <p class="price-description">
+                            Akses internet sepanjang hari.
+                        </p>
+
+                        <div class="price-value">
+                            Rp15.000
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <ul>
+                            <li><span>✓</span> Akses internet</li>
+                            <li><span>✓</span> Durasi 24 jam</li>
+                        </ul>
+
+                        <a href="#login" class="price-button">
+                            Gunakan Paket
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <p class="pricing-note">
+                    * Harga di atas merupakan harga simulasi untuk testing.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- VOUCHER INFORMATION -->
+        <section class="information-section">
+            <div class="section-container">
+
+                <div class="information-card">
+
+                    <div class="information-content">
+
+                        <span class="section-label">
+                            INFORMASI PEMBELIAN
+                        </span>
+
+                        <h2>Butuh akun internet?</h2>
+
+                        <p>
+                            Dapatkan akun internet dengan mengunjungi
+                            lokasi pembelian voucher kami.
+                        </p>
+
+                        <div class="location-item">
+
+                            <span class="location-icon">01</span>
+
+                            <div>
+                                <strong>Gang Kluweh No.21</strong>
+                                <p>Rosi</p>
+                            </div>
+
+                        </div>
+
+                        <div class="location-item">
+
+                            <span class="location-icon">02</span>
+
+                            <div>
+                                <strong>Gang Kemangi No.41</strong>
+                                <p>Lokasi pembelian voucher</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-visual">
+
+                        <div class="info-circle">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+
+                                <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z"/>
+
+                                <circle cx="12" cy="9" r="2.5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span>LOKASI VOUCHER</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="img/logo.png" alt="Logo">
+                    <span>Kelompok PKT Wifi</span>
+                </div>
+
+                <p>
+                    Internet praktis untuk kebutuhan sehari-hari.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+                    Copyright &copy; 2026 Kelompok PKT Wifi.
+                </span>
+
+                <span class="footer-credit">
+                    By <strong>Kelompok PKT Login</strong>
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- PAGE SCRIPT -->
+    <script>
+        document.getElementById('title').textContent =
+            'Kelompok PKT Wifi - Login Hotspot';
+
+        if (document.login && document.login.username) {
+            document.login.username.focus();
+        }
+    </script>
+
+</body>
+</html>
